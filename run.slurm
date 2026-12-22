@@ -20,7 +20,7 @@ echo "Running plain MPI-IO benchmark"
 srun -N $SLURM_JOB_NUM_NODES -n $SLURM_NTASKS ./simple_mpiio
 rm -f mpi_test.dat
 
-# CSCS options
+# VAST recommended options
 export ROMIO_FSTYPE_FORCE='ufs:/scratch2/'
 export MPIIO_COMMON='romio_cb_read=enable:romio_cb_write=enable:romio_cb_alltoall=enable'
 export MPIIO_COMMON="${MPIIO_COMMON}:romio_ds_read=enable:romio_ds_write=enable"

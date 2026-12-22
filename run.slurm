@@ -20,14 +20,14 @@ echo "Running plain MPI-IO benchmark"
 srun -N $SLURM_JOB_NUM_NODES -n $SLURM_NTASKS ./simple_mpiio
 rm -f mpi_test.dat
 
-# VAST recommended options
+# Running with UFS
 export ROMIO_FSTYPE_FORCE='ufs:/scratch2/'
 #export MPIIO_COMMON='romio_cb_read=enable:romio_cb_write=enable:romio_cb_alltoall=enable'
 #export MPIIO_COMMON="${MPIIO_COMMON}:romio_ds_read=enable:romio_ds_write=enable"
 #export MPIIO_COMMON="${MPIIO_COMMON}:cb_config_list=#*:*#:cb_nodes=${SLURM_NTASKS:-1}"
 #export MPICH_MPIIO_HINTS="*:${MPIIO_COMMON}"
 
-echo "Running MPI-IO benchmark with options recommended by CSCS for VAST"
+echo "Running MPI-IO benchmark with UFS"
 
 # Run MPI-IO benchmark
 srun -N $SLURM_JOB_NUM_NODES -n $SLURM_NTASKS ./simple_mpiio
